@@ -1,6 +1,6 @@
 # Standard Operating Procedures (SOPs)
 
-14 SOPs covering health data, AI sessions, and infrastructure.
+15 SOPs covering health data, AI sessions, infrastructure, and wiki deployment.
 
 ---
 
@@ -22,6 +22,7 @@
 | 012 | [Setting Up Juggluco on Mother's Phone](SOP-012) | Health |
 | 013 | [NHS FHIR Integration](SOP-013) | Health |
 | 014 | [West Africa Voice Alerts](SOP-014) | Health/Localization |
+| 015 | [Creating GitHub Wiki (Manual + Programmatic)](SOP-015) | Infrastructure |
 
 ---
 
@@ -130,3 +131,39 @@ Set up Google's MedGemma model for glucose data analysis.
 ### SOP-011: Fine-tuning MedGemma on Glucose Data
 
 Fine-tune MedGemma on personal glucose data for personalized insights.
+
+---
+
+## Infrastructure SOPs (Wiki)
+
+### SOP-015: Creating GitHub Wiki (Manual + Programmatic)
+
+Create and populate a GitHub wiki — manually via browser or programmatically via clone-and-push.
+
+**Prerequisites:**
+- GitHub account
+- Git installed
+- Classic PAT with `repo` scope
+
+**Method 1: Manual (Browser)**
+1. Go to `github.com/USER/REPO/wiki`
+2. Click "Create the first page"
+3. Edit, save, repeat
+
+**Method 2: Clone and Push (Recommended)**
+```bash
+git clone https://github.com/USER/REPO.wiki.git
+# Copy markdown files into cloned repo
+git add . && git commit -m "Add wiki pages"
+# Push with PAT embedded in URL
+```
+
+**Method 3: Programmatic with OpenCode**
+1. Prompt OpenCode to generate markdown pages
+2. Review locally
+3. Push manually (Method 2)
+
+**Common errors:**
+- "Password authentication not supported" → Embed PAT in URL
+- "Invalid username or token" → Use classic PAT, not fine-grained
+- "Repository not found" → Wiki URL needs `.wiki.git` suffix
